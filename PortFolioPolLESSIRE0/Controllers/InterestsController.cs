@@ -68,6 +68,7 @@ namespace PortFolioPolLESSIRE0.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Policy = "Admin")]
         public IActionResult UpdateInterest(int id, string name, string description)
         {
             _interestRepository.UpdateInterest(id, name, description);
