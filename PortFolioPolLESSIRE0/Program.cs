@@ -51,7 +51,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowBlazorClient", policy =>
     {
-        policy.WithOrigins("https://localhost:7109", "http://localhost:5270")
+        policy.WithOrigins("https://localhost:7109", "http://localhost:5270", "https://pollessi.github.io")
               .AllowAnyMethod()
               .AllowAnyHeader()
               .AllowCredentials();
