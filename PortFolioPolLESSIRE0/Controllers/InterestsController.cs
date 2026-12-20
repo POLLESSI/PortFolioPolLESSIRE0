@@ -47,6 +47,7 @@ namespace PortFolioPolLESSIRE0.Controllers
             return Ok(interest);
         }
         [HttpPost]
+        [Authorize(Policy = "Admin")]
         public async Task<IActionResult> AddInterestAsync(InterestDTO interest)
         {
             if (!ModelState.IsValid) 
