@@ -25,12 +25,14 @@ namespace PortFolioPolLESSIRE0.Controllers
             _experienceHub = experienceHub ?? throw new ArgumentNullException(nameof(experienceHub));
         }
         [HttpGet]
+        [AllowAnonymous]
         public async Task<ActionResult<IEnumerable<Experience>>> GetExperiences()
         {
             var experiences = await _experiencesRepository.GetAllExperiencesAsync();
             return Ok(experiences);
         }
         [HttpGet("{id}")]
+        [AllowAnonymous]
         public async Task<ActionResult<Experience>> GetByIdExperienceAsync(int id)
         {
             if (id <= 0)
