@@ -47,6 +47,7 @@ namespace PortFolioPolLESSIRE0.Controllers
             return Ok(skill);
         }
         [HttpPost]
+        [Authorize(Policy = "Admin")]
         public async Task<IActionResult> AddSkillAsync(SkillDTO skill)
         {
             if (!ModelState.IsValid) 
@@ -66,6 +67,7 @@ namespace PortFolioPolLESSIRE0.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Policy = "Admin")]
         public IActionResult UpdateSkill(int id, string name, string level, string description)
         {
             _skillRepository.UpdateSkill(id, name, level, description);
