@@ -25,12 +25,14 @@ namespace PortFolioPolLESSIRE0.Controllers
             _contactHub = contactHub ?? throw new ArgumentNullException(nameof(contactHub));
         }
         [HttpGet]
+        [AllowAnonymous]
         public async Task<ActionResult<IEnumerable<Contact>>> GetContacts()
         {
             var contacts = await _contactRepository.GetAllContactsAsync();
             return Ok(contacts);
         }
         [HttpGet("{id}")]
+        [AllowAnonymous]
         public async Task<ActionResult<Contact>> GetByIdContactAsync(int id)
         {
             if (id <= 0)
