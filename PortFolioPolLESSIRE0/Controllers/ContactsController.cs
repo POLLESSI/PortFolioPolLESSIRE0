@@ -40,6 +40,7 @@ namespace PortFolioPolLESSIRE0.Controllers
             var contact = await _contactRepository.GetByIdContactAsync(id);
             return Ok(contact);
         }
+        [Authorize(Policy = "Admin")]
         [HttpPost]
         public async Task<IActionResult> AddContactAsync(ContactDTO contact)
         {
@@ -60,6 +61,7 @@ namespace PortFolioPolLESSIRE0.Controllers
             return BadRequest("Registration error");
 
         }
+        [Authorize(Policy = "Admin")]
         [HttpPut("{id}")]
         public IActionResult UpdateContact(int id, string name, string email, string phone)
         {
