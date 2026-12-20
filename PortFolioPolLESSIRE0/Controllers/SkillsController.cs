@@ -26,12 +26,14 @@ namespace PortFolioPolLESSIRE0.Controllers
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public async Task<ActionResult<IEnumerable<Skill>>> GetSkills()
         {
             var skills = await _skillRepository.GetAllSkillAsync();
             return Ok(skills);
         }
         [HttpGet("{id}")]
+        [AllowAnonymous]
         public async Task<ActionResult<Skill>> GetByIdSkillAsync(int id)
         {
             if (id <= 0)
