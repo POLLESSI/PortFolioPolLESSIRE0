@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
+using Microsoft.AspNetCore.Authorization;
 using PortFolioPolLESSIRE0.BLL.Interfaces;
 using PortFolioPolLESSIRE0.DAL.Entities;
 using PortFolioPolLESSIRE0.DAL.Interfaces;
