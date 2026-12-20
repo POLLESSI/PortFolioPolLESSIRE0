@@ -47,6 +47,7 @@ namespace PortFolioPolLESSIRE0.Controllers
             return Ok(education);
         }
         [HttpPost]
+        [Authorize(Policy = "Admin")]
         public async Task<IActionResult> AddEducationAsync(EducationDTO education)
         {
             if (!ModelState.IsValid) 
@@ -65,6 +66,7 @@ namespace PortFolioPolLESSIRE0.Controllers
             return BadRequest("Registration Error");
         }
         [HttpPut("{id}")]
+        [Authorize(Policy = "Admin")]
         public IActionResult UpdateEducation(int id, string school, string fieldOfStudy, DateTime startDate, DateTime endDate, string description)
         {
             _educationRepository.UpdateEducation(id, school, fieldOfStudy, startDate, endDate, description);
