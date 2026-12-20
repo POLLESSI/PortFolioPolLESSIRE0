@@ -48,6 +48,7 @@ namespace PortFolioPolLESSIRE0.Controllers
             return Ok(certification);
         }
         [HttpPost]
+        [Authorize(Policy = "Admin")]
         public async Task<IActionResult> AddCertificationAsync(CertificationDTO certification)
         {
             if (!ModelState.IsValid)
@@ -68,6 +69,7 @@ namespace PortFolioPolLESSIRE0.Controllers
             return BadRequest("Registration error");
         }
         [HttpPut("{id}")]
+        [Authorize(Policy = "Admin")]
         public IActionResult UpdateCertification(int id, string name, string authority, string licenceNumber, string url, DateTime licenceDate)
         {
             _certificationRepository.UpdateCertification(id, name, authority, licenceNumber, url, licenceDate);
