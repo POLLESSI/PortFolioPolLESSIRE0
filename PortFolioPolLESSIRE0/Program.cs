@@ -61,7 +61,7 @@ builder.Services.AddCors(options =>
 //{
 //    options.ListenLocalhost(7210, listenOptions =>
 //    {
-//        listenOptions.UseHttps(); // nécessite cert local (VS l’ajoute)
+//        listenOptions.UseHttps(); // nÃ©cessite cert local (VS lâ€™ajoute)
 //    });
 //});
     
@@ -69,6 +69,15 @@ builder.Services.AddCors(options =>
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("Admin", policy =>
+    {
+        policy.RequireAuthenticatedUser();
+        policy.RequireRole("Admin");
+    });
+});
 
 var app = builder.Build();
 
