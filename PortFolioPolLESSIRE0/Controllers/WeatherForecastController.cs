@@ -19,6 +19,7 @@ namespace PortFolioPolLESSIRE0.Controllers
         }
 
         [HttpGet(Name = "GetWeatherForecast")]
+        [AllowAnonymous]
         public IEnumerable<WeatherForecast> Get()
         {
             return Enumerable.Range(1, 5).Select(index => new WeatherForecast
