@@ -26,12 +26,14 @@ namespace PortFolioPolLESSIRE0.Controllers
             _certificationHub = certificationHub ?? throw new ArgumentNullException(nameof(certificationHub));
         }
         [HttpGet]
+        [AllowAnonymous]
         public async Task<ActionResult<IEnumerable<Certification>>> GetCertifications()
         {
             var certifications = await _certificationRepository.GetAllCertificationsAsync();
             return Ok(certifications);
         }
         [HttpGet("{id}")]
+        [AllowAnonymous]
         public async Task<ActionResult<Certification>> GetByIdCertificationAsync(int id)
         {
             Console.WriteLine($"[DEBUG] Appel GetByIdCertificationAsync with id={id}"); // 🔍 log console
