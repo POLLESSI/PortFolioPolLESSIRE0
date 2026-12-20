@@ -34,10 +34,27 @@ _ 🌍 **Interests**: Geology, Astronomy, Computer Science, Cybersecurity, Mecha
 
 ---
 
+
 ## 🚀 Deployment
 
-This portfolio is hosted for free on [GitHub Pages / Azure Static Web Apps / Netlify - adapt as you wish], accessible here:
-👉 **(https://pollessi.github.io/PortFolioPolLESSIRE0Blazor/)**
+This repository contains the ASP.NET Core backend
+of Pol LESSIRE's professional portfolio.
+
+The backend implements a multi-layered architecture
+with REST APIs, business services, data repositories,
+SignalR and SQL Server.
+
+### Public frontend
+
+[Software Engineering Portfolio](https://pollessi.github.io/PortFolioPolLESSIRE0Blazor/)
+
+### Frontend source code
+
+[PortFolioPolLESSIRE0Blazor](https://github.com/POLLESSI/PortFolioPolLESSIRE0Blazor)
+
+### Backend deployment status
+
+Production API hosting is currently under development.
 
 ---
 
