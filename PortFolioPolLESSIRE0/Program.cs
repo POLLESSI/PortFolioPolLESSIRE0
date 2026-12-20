@@ -92,6 +92,8 @@ app.UseHttpsRedirection();
 app.UseRouting();
 app.UseCors("AllowBlazorClient");
 
+app.UseAuthentication();
+
 app.UseAuthorization();
 app.UseEndpoints(Endpoints =>
 {
