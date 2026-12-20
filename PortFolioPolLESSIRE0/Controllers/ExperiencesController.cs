@@ -46,6 +46,7 @@ namespace PortFolioPolLESSIRE0.Controllers
             return Ok(experience);
         }
         [HttpPost]
+        [Authorize(Policy = "Admin")]
         public async Task<IActionResult> AddExperienceAsync(ExperienceDTO experience)
         {
             if (!ModelState.IsValid) 
@@ -65,6 +66,7 @@ namespace PortFolioPolLESSIRE0.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Policy = "Admin")]
         public IActionResult UpdateExperience(int id, string company, string position, string description, DateTime startDate, DateTime endDate)
         {
             _experiencesRepository.UpdateExperience(id, company, position, description, startDate, endDate);
