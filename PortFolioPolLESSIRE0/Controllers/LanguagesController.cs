@@ -46,6 +46,7 @@ namespace PortFolioPolLESSIRE0.Controllers
             return Ok(language);
         }
         [HttpPost]
+        [Authorize(Policy = "Admin")]
         public async Task<IActionResult> AddLanguageAsync(LanguageDTO language)
         {
             if (!ModelState.IsValid) 
@@ -65,6 +66,7 @@ namespace PortFolioPolLESSIRE0.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Policy = "Admin")]
         public IActionResult UpdateLanguage(int id, string name, string level)
         {
             _languageRepository.UpdateLanguage(id, name, level);
