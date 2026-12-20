@@ -26,12 +26,14 @@ namespace PortFolioPolLESSIRE0.Controllers
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public async Task<ActionResult<IEnumerable<Interest>>> GetInterests()
         {
             var interests = await _interestRepository.GetAllInterestsAsync();
             return Ok(interests);
         }
         [HttpGet("{id}")]
+        [AllowAnonymous]
         public async Task<ActionResult<Interest>> GetByIdInterestAsync(int id)
         {
             if (id <= 0)
