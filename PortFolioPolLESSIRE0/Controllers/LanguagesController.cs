@@ -25,12 +25,14 @@ namespace PortFolioPolLESSIRE0.Controllers
             _languageHub = languageHub ?? throw new ArgumentNullException(nameof(languageHub));
         }
         [HttpGet]
+        [AllowAnonymous]
         public async Task<ActionResult<IEnumerable<Language>>> GetLanguages()
         {
             var languages = await _languageRepository.GetAllLanguagesAsync();
             return Ok(languages);
         }
         [HttpGet("{id}")]
+        [AllowAnonymous]
         public async Task<ActionResult<Language>> GetByIdLanguageAsync(int id)
         {
             if (id <= 0)
