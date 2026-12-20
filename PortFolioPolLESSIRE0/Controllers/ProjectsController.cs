@@ -25,12 +25,14 @@ namespace PortFolioPolLESSIRE0.Controllers
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public async Task<ActionResult<IEnumerable<Project>>> GetProjects()
         {
             var projects = await _projectRepository.GetAllProjectAsync();
             return Ok(projects);
         }
         [HttpGet("{id}")]
+        [AllowAnonymous]
         public async Task<ActionResult<Project>> GetProjectById(int id)
         {
             if (id <= 0)
