@@ -46,6 +46,7 @@ namespace PortFolioPolLESSIRE0.Controllers
             return Ok(project);
         }
         [HttpPost]
+        [Authorize(Policy = "Admin")]
         public async Task<IActionResult> AddProjectAsync(ProjectDTO project)
         {
             if (!ModelState.IsValid) 
@@ -64,6 +65,7 @@ namespace PortFolioPolLESSIRE0.Controllers
             return BadRequest("Registration Error");
         }
         [HttpPut("{id}")]
+        [Authorize(Policy = "Admin")]
         public IActionResult UpdateProject(int id, string name, string description, string url, DateTime startDate, DateTime endDate)
         {
             _projectRepository.UpdateProject(id, name, description, url, startDate, endDate);
