@@ -18,12 +18,12 @@ COPY ["PortFolioPolLESSIRE0/PortFolioPolLESSIRE0.csproj", "PortFolioPolLESSIRE0/
 RUN dotnet restore "./PortFolioPolLESSIRE0/PortFolioPolLESSIRE0.csproj"
 COPY . .
 WORKDIR "/src/PortFolioPolLESSIRE0"
-RUN dotnet build "./PortFolioPolLESSIRE0.csproj" -c %BUILD_CONFIGURATION% -o /app/build
+RUN dotnet build "./PortFolioPolLESSIRE0.csproj" -c %BUILD_CONFIGURATION -o /app/build
 
 # Cette étape permet de publier le projet de service à copier dans la phase finale
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./PortFolioPolLESSIRE0.csproj" -c %BUILD_CONFIGURATION% -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./PortFolioPolLESSIRE0.csproj" -c %BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 # Cette phase est utilisée en production ou lors de l’exécution à partir de VS en mode normal (par défaut quand la configuration de débogage n’est pas utilisée)
 FROM base AS final
